@@ -15,7 +15,8 @@ public sealed class PasswordCrackerCommand : Command
     {
         // these are "logical names" used by the parser - flags are matched against Name or Title
         new Argument("hash", "hash", "LM hash string or path to file containing hash lines (required)", true),
-        new Argument("dict", "dict", "Path to dictionary file (optional). Defaults to pwdict.txt", false, "pwdict.txt")
+        new Argument("dict", "dict", "Path to dictionary file (optional). Defaults to pwdict.txt", false, "pwdict.txt"),
+
     };
 
     public override string? ExtendedHelp => """

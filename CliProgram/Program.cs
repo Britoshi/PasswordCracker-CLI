@@ -1,5 +1,10 @@
 ﻿using Cli.Runtime;
-using Cli.Runtime.Internal; 
+using Cli.Runtime.Internal;
+using DES_Section;
+using GnuPrivacyGuard;
+using System.Security.Cryptography;
+using System.Text;
+using WinPassProject; 
 
 Console.Title = "CLI Template Console";
 
@@ -30,4 +35,16 @@ while (true)
     }
 
     await app.RunAsync([cmd, .. arguments]);
+}
+
+
+static void print(params object[] args)
+{
+    StringBuilder sb = new StringBuilder();
+    foreach (var arg in args) sb.Append(arg);
+    Console.WriteLine(sb.ToString());
+}
+static void assert(bool condition, string message = "Assertion failed.")
+{
+    if (!condition) throw new Exception(message);
 }

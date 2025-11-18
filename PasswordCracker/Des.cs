@@ -19,6 +19,7 @@ public static class Des
 	public sealed class Ecb : EncryptionClass;
 	public sealed class Cbc(Bytes iv) : InitializerClass(iv);
 	public sealed class Ofb(Bytes iv) : InitializerClass(iv);
+	public sealed class Gpg : EncryptionClass;
 
 	#region Public API (Encrypt/Decrypt + Utilities)
 
