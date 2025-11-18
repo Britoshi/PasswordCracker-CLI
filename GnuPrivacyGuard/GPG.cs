@@ -145,15 +145,15 @@ public static class GPG
 		int offset = 10;				// Skip 10-byte CFB prefix
 
 		byte hdr = plain[offset++];
-		bool isNew = (hdr & 0b0100_0000) != 0;
+		bool isNew = (hdr & 0b_0100_0000) != 0;
 		if (isNew)
 			throw new NotSupportedException("Literal packets must use old-format headers.");
 
-		int tag = (hdr >> 2) & 0x0F;
+		int tag = (hdr >> 2) & 0b_0000_1111;
 		if (tag != 11)
 			throw new InvalidOperationException($"Expected literal-data packet (tag 11), got {tag}");
 
-		int lenType = hdr & 0x03;
+		int lenType = hdr & 0b_0000_0011;
 		if (lenType != 0)
 			throw new NotSupportedException("Only one-octet old-format lengths supported.");
 
@@ -278,10 +278,10 @@ public static class GPG
 	/// </summary>
 	private static ParsedPacket ProcessPacket(byte[] data)
 	{
-		const byte VALID_MASK = 0b1000_0000;
-		const byte NEW_MASK = 0b0100_0000;
-		const byte TAG_NEW = 0b0011_1111;
-		const byte TAG_OLD = 0b0000_1111;
+		const byte VALID_MASK = 0b_1000_0000;
+		const byte NEW_MASK = 0b_0100_0000;
+		const byte TAG_NEW = 0b_0011_1111;
+		const byte TAG_OLD = 0b_0000_1111;
 
 		if (data.Length < 2)
 			throw new ArgumentException("Packet buffer too short.", nameof(data));
